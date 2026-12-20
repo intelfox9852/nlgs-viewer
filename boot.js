@@ -2,7 +2,7 @@
 // The release file is published last, after object and range checks.
 ;(async()=>{
  const base='https://intelfox348-1531058915.cos.ap-nanjing.myqcloud.com/nlgs/8148704c5c1b/'
- const integrity='sha256-0V20pDxQJfyc+staChTto/4BBIU9jD9m9YMy4ROOpao='
+ const integrity='sha256-RrV1rETIAprjePgFJ9gR5o6997Y6yc0CWB17Q6syw4s='
  const status=document.getElementById('status'),label=status.querySelector('span')
  const meter=status.querySelector('meter')
  const retry=document.getElementById('retry')

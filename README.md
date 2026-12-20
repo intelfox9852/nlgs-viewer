@@ -5,6 +5,9 @@
 选择 01–56 段或 8-2 互通样段，使用下方机位浏览。右上角可在增强仿真和原倾斜摄影间切换，保留相机位置。支持 WebGPU 和 WebGL2。建筑轮廓与高差按影像拟合，遮挡处、门窗和屋面细节为推算。
 
 - [49 段球场侧楼](https://intelfox9852.github.io/nlgs-viewer/?part=49&view=courtwing)
+- [50 段桥墩及护坡](https://intelfox9852.github.io/nlgs-viewer/?part=50&view=supports)
+- [50 段桥下标线](https://intelfox9852.github.io/nlgs-viewer/?part=50&view=underlines)
+- [51 段村边棚屋](https://intelfox9852.github.io/nlgs-viewer/?part=51&view=bluehome)
 - [51 段村边整屋](https://intelfox9852.github.io/nlgs-viewer/?part=51&view=pairhouses)
 - [49 段原倾斜摄影](https://intelfox9852.github.io/nlgs-viewer/?part=49&view=courtwing&photo)
 
