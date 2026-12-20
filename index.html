@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<link rel="icon" href="data:,"><title>NLGS · 全线实景对比</title>
+<style>
+*{box-sizing:border-box}
+:root{--a:#9bf3d4;--surface:rgba(12,30,37,.89);font:14px "Microsoft YaHei UI",system-ui;color:#fff}
+body{margin:0;overflow:hidden;background:linear-gradient(#95bee2,#dae6ea)}
+canvas{display:block;touch-action:none}
+[hidden]{display:none!important}
+nav,footer,.tray,#status{position:fixed;z-index:1;border:1px solid #d5faff38;box-shadow:0 5px 24px #00141924;background:var(--surface);backdrop-filter:blur(18px);border-radius:15px}
+button,select,input{font:inherit;cursor:pointer;color:inherit;accent-color:var(--a)}
+button,select{border:0;transition:background .16s;background:none;border-radius:9px;height:36px;padding:0 14px;white-space:nowrap;font-weight:500}
+button:hover,select:hover{background:#ffffff24}
+button.on,button[aria-pressed=true]{background:var(--a);color:#08352c;font-weight:600}
+button:disabled{opacity:.5;cursor:wait}
+nav{top:22px;left:24px;padding:14px 16px;min-width:225px}
+header,.line,footer,.tray,button{display:flex;align-items:center;gap:10px}
+header{margin:0 2px}
+header strong{font:700 20px Arial;letter-spacing:1px}
+header b{font-size:16px;font-weight:600;border-left:1px solid #ffffff42;padding-left:10px}
+small{display:block;margin:9px 2px;color:#afc6ce;font-size:12px}
+small em{font:600 12px system-ui;color:var(--a)}
+select{appearance:none;padding:0 34px 0 10px;width:100%;background:#ffffff10;height:32px;font-size:13px}
+option{background:#18343f}
+.select{position:relative}.select:after{content:'';position:absolute;right:14px;top:11px;width:6px;height:6px;transform:rotate(45deg);border-bottom:1px solid white;border-right:1px solid white;pointer-events:none}
+.tray{top:22px;right:24px;padding:7px;gap:3px}
+footer{width:max-content;flex-wrap:wrap;bottom:32px;left:50%;transform:translateX(-50%);gap:3px;max-width:96vw;padding:8px;justify-content:center}
+.line{margin:0 12px 0 8px;border-left:1px solid #ffffff3a;padding-left:18px}
+input{width:110px;margin:0}
+#tour{color:var(--a);gap:6px}
+#tour[aria-pressed=true]{color:#143a31}
+#tour:before{content:'▶';font-size:11px}
+#tour[aria-pressed=true]:before{content:'Ⅱ'}
+#status{top:50%;left:50%;transform:translate(-50%,-50%);padding:18px 28px;max-width:80vw}
+meter{display:block;width:100%;margin-top:8px;accent-color:var(--a)}
+aside{position:fixed;right:0;bottom:0;color:#f3fafc;letter-spacing:.1px;font:10px/19px Arial;background:#0a203aaa;padding:0 8px;border-radius:6px 0 0}
+a{color:inherit}
+svg{flex-shrink:0}
+@media(max-width:1230px){footer{width:max-content;flex-wrap:wrap;bottom:28px}}
+@media(max-width:780px){
+nav{top:10px;left:10px;padding:10px;min-width:0}header{gap:6px}header b{font-size:13px}header strong{font-size:15px}
+small{margin:6px 0;font-size:10px}select{width:168px;font-size:11px;height:28px}
+.tray{top:10px;right:10px;padding:4px;gap:0}button{height:32px;font-size:12px;padding:0 9px}
+footer{width:max-content;max-width:96vw;flex-wrap:wrap;bottom:28px;padding:6px}
+.line{padding-left:13px;margin-right:3px}aside{font-size:8px}
+}
+@media(max-width:365px){.tray{flex-direction:column}.tray button{width:100%;justify-content:center}}
+#note{position:fixed;z-index:2;right:24px;top:86px;padding:6px 11px;border-radius:8px;font-size:12px;background:#142835d9;color:#d8fff1;pointer-events:none}
+.jump{display:flex;gap:5px;margin-top:7px}.jump button{flex:1;font-size:12px;height:27px;background:#ffffff12;justify-content:center}.jump button:disabled{opacity:.33;cursor:auto}
+.jump button:hover{background:#ffffff27}
+.tray button{justify-content:center}
+@media(max-width:560px){.tray{flex-direction:column}.tray button{width:100%}#note{right:10px;top:130px;max-width:48vw}}
+body.connecting{background:radial-gradient(ellipse at 35% 15%,#234650,#0c1e25 75%);height:100vh}
+.connecting :is(nav,footer,aside,.tray){visibility:hidden}
+.connecting #status{width:min(385px,88vw);padding:28px;line-height:1.7}
+.connecting #status:before{content:'NLGS  ·  全线实景对比';display:block;color:var(--a);font-size:19px;font-weight:700;margin-bottom:12px}
+#retry{margin-top:16px;background:var(--a);color:#092c24;font-weight:600}
+</style><body class="connecting">
+<nav>
+<header><svg width="27" height="25" viewBox="0 0 30 27" fill="none"><path fill="#a0f5d5" d="M1 9 15 1 29 9 15 17Z"/><path d="m2 14 13 7 13-7M2 19l13 7 13-7" stroke="#66afc7" stroke-width="2"/><path d="M17 3c-8 4 6 7-6 11" stroke="#164038" stroke-width="3"/></svg><strong>NLGS</strong><b>8-2 互通</b></header>
+<small id="info">正在初始化渲染器…</small>
+<div class="select"><select aria-label="场景"><option value="-1">8-2 互通 · 精细样段</option></select></div>
+<div class="jump" hidden><button id="prev">上一段</button><button id="next">下一段</button></div>
+</nav>
+<footer>
+<button data-view="0">全景</button><button data-view="1">主线</button><button data-view="2">厂区</button><button data-view="3">沿线</button><button data-view="4">水岸</button><button data-view="5">俯视</button>
+<button data-view="6" hidden>院落</button><button data-view="7" hidden>大棚</button><button data-view="8" hidden>村庄</button><button data-view="9" hidden>街区</button><button data-view="10" hidden>接线</button><button data-view="11" hidden>临街高楼</button>
+<button data-view="12" hidden>林荫</button><button data-view="13" hidden>村镇</button><button data-view="14" hidden>支路</button><button data-view="15" hidden>罐区</button><button data-view="16" hidden>起点</button><button data-view="17" hidden>池塘</button>
+<button data-view="18" hidden>铁路村落</button><button data-view="19" hidden>互通北</button><button data-view="20" hidden>互通南</button><button data-view="21" hidden>沿路民居</button><button data-view="22" hidden>瓦屋</button>
+<button id="tour" aria-pressed="false">行车漫游</button>
+<div class="line"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fae9b2" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.6"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg><input aria-label="日照方位" title="日照方位" type="range" min="0" max="360" value="130"></div>
+</footer>
+<output id="note" hidden aria-live="polite"></output>
+<section class="tray" aria-label="同机位对比"><button id="photo" aria-pressed="false">原倾斜摄影</button><button id="enhanced" class="on" aria-pressed="true">增强仿真</button></section>
+<div id="status" role="status"><span>载入互通模型…</span><meter min="0" max="1" value="0"></meter><button id="retry" hidden>重新连接</button></div>
+<aside>卫片 L19 增强显示 · 原始分辨率 10 米　© EOX IT Services GmbH · EOXCloudless / Copernicus Sentinel 2016–17 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></aside>
+<script src="boot.js?v=da609d2cf50c"></script>
+</html>
