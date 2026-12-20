@@ -55,6 +55,7 @@ body.connecting{background:radial-gradient(ellipse at 35% 15%,#234650,#0c1e25 75
 .connecting :is(nav,footer,aside,.tray){visibility:hidden}
 .connecting #status{width:min(385px,88vw);padding:28px;line-height:1.7}
 .connecting #status:before{content:'NLGS  ·  全线实景对比';display:block;color:var(--a);font-size:19px;font-weight:700;margin-bottom:12px}
+#preview{margin-top:12px;color:var(--a);background:#ffffff12}
 #retry{margin-top:16px;background:var(--a);color:#092c24;font-weight:600}
 </style><body class="connecting">
 <nav>
@@ -73,7 +74,7 @@ body.connecting{background:radial-gradient(ellipse at 35% 15%,#234650,#0c1e25 75
 </footer>
 <output id="note" hidden aria-live="polite"></output>
 <section class="tray" aria-label="同机位对比"><button id="photo" aria-pressed="false">原倾斜摄影</button><button id="enhanced" class="on" aria-pressed="true">增强仿真</button></section>
-<div id="status" role="status"><span>载入互通模型…</span><meter min="0" max="1" value="0"></meter><button id="retry" hidden>重新连接</button></div>
+<div id="status" role="status"><span>载入互通模型…</span><meter min="0" max="1" value="0"></meter><button id="retry" hidden>重新连接</button> <button id="preview" hidden>选择本机发布目录</button></div>
 <aside>卫片 L19 增强显示 · 原始分辨率 10 米　© EOX IT Services GmbH · EOXCloudless / Copernicus Sentinel 2016–17 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></aside>
-<script src="boot.js?v=7849621a193d"></script>
+<script src="boot.js?v=2bd2d3442a31"></script>
 </html>
